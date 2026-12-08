@@ -103,3 +103,18 @@ TGAGACCAGAGACGAGTTAAGACCTACATCCTAAGCTTGCCTGTGTAATC
 A: 15 T: 12 G: 11 C: 12 N: 0
 ```
 
+
+
+## qPCR primers for the graphene wash assay
+
+These are standard, unmodified DNA oligos for the 50 nt chip template and its fluorescein-labeled reverse complement from [Invitrogen order 12091076](reports/invitrogen/12091076).
+
+| Oligo | Sequence (5′ → 3′) |
+| --- | --- |
+| Tagged forward | `ATGTTACCGACGGCATATTCAGGATTACACAGGCAAGCTTAGGA` |
+| Tag only | `ATGTTACCGACGGCATATTCAG` |
+| Reverse | `TGAGACCAGAGACGAGTTAAGA` |
+
+- **Total intact chip DNA:** Tagged forward plus reverse. Either intact original strand can seed the predicted 72 bp product (50 bp target plus 22 nt tag).
+- **Incoming complement:** First extend once using tagged forward alone. Remove unused tagged forward while retaining the short duplex, then use tag only plus reverse for qPCR. Primer carryover can defeat strand selectivity. The assay detects the sequence of the incoming strand, not whether fluorescein remains attached.
+- **Validation:** Primer orientations and expected product length were checked against the order sequences. The assay still needs bench validation with a complement standard through both steps, an `amino-gattaca`-only control, a wash blank, and a melt curve. The amplicon spans the HindIII site and is not an assay for the separated HindIII release fragments.
